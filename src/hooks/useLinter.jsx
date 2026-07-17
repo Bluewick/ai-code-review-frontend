@@ -1,7 +1,5 @@
 import { useState, useEffect } from "react";
 import { Linter } from "eslint-linter-browserify";
-// 1. Import the TypeScript parser
-import tsParser from "@typescript-eslint/parser";
 
 const linter = new Linter();
 
@@ -25,20 +23,16 @@ export const useLinter = (code, language) => {
   const [diagnostics, setDiagnostics] = useState([]);
 
   useEffect(() => {
-    if (language !== "javascript" && language !== "typescript") {
+    // Only run linting if the language is JavaScript
+    if (language !== "javascript") {
       setDiagnostics([]);
       return;
     }
 
     const delayDebounceFn = setTimeout(() => {
       try {
-        const isTS = language === "typescript";
-
-        // FLAT CONFIG FORMAT FOR ESLINT v9+
         const messages = linter.verify(code, {
           languageOptions: {
-            // 2. Dynamically assign the TS parser if the language is typescript
-            parser: isTS ? tsParser : undefined,
             ecmaVersion: 2021,
             sourceType: "module",
             parserOptions: {

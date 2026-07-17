@@ -449,12 +449,13 @@ export default function CodeReview() {
               </div>
             </section>
 
-            <Workspace 
+            {codeContent.length > 5 &&
+              <Workspace 
               codeContent={codeContent} 
               selectedLanguage={selectedLanguage} 
               diagnostics={combinedDiagnostics} 
               aiSummary={aiReviewData ? { explanation: aiReviewData.explanation, complexity: aiReviewData.complexity } : null}
-            />
+            />}
 
           </div>
 
